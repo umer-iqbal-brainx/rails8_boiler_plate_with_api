@@ -1,0 +1,19 @@
+<h1>Create an account</h1>
+
+<%= form_with url: registration_url do |form| %>
+  <div>
+    <%= form.email_field :email_address, required: true, autofocus: true, placeholder: "Enter your email address", value: params[:email_address] %>
+  </div>
+  <div>
+    <%= form.text_field :name, required: true, autofocus: true, placeholder: "Enter your Full Name", value: params[:name] %>
+  </div>
+  <div>
+    <%= form.text_field :country, required: true, autofocus: true, placeholder: "Enter your country", value: params[:country] %>
+  </div>
+
+  <div>
+    <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72 %>
+  </div>
+
+  <%= form.submit "Sign up" %>
+<% end %>
