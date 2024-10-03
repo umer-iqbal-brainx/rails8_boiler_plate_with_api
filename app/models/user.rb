@@ -8,4 +8,5 @@ class User < ApplicationRecord
   enum status: [:active, :inactive, :blocked, :on_hold]
 
   validates :email_address, uniqueness: true, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }
+  validates :name, presence: true
 end

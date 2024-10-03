@@ -17,10 +17,8 @@ Rails.application.routes.draw do
 
   namespace :api do
     namespace :v1, defaults: { format: :json } do
-
-      resource :session, only: [:new, :create, :destroy]
-      resource :registration, only: [:new, :create]
-      resources :passwords, param: :token, only: [:new, :create, :edit, :update]
+      resource :session, only: [:create, :destroy]
+      resources :passwords, param: :token, only: [:create, :update]
     end
   end
 

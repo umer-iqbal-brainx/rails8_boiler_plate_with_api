@@ -3,6 +3,7 @@ module Api
 
     class ApiController < ActionController::API
       include Api::Concerns::ActAsApiRequest
+      include Api::Concerns::ApiAuthentication
 
       include Pagy::Backend
 
