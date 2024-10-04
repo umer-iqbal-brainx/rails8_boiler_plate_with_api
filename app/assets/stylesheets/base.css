@@ -4,7 +4,7 @@
   transform: translateX(-50%);
   top: 10%;
   z-index: 10051;
-  min-height: 52px;
+  min-height: 20px;
   background: white;
   display: flex;
   align-items: center;
@@ -20,8 +20,4 @@
 .flash-error {
   background-color: #f8d7da;
   color: #721c24;
-}
-
-body{
-  background: gray;
 }

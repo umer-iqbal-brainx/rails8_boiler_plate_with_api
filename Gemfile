@@ -10,14 +10,10 @@ gem "pg", "~> 1.5"
 gem "puma", ">= 6.4.2"
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
 gem "importmap-rails"
-# Bundle and transpile JavaScript [https://github.com/rails/jsbundling-rails]
-gem "jsbundling-rails"
 # Hotwire's SPA-like page accelerator [https://turbo.hotwired.dev]
 gem "turbo-rails"
 # Hotwire's modest JavaScript framework [https://stimulus.hotwired.dev]
 gem "stimulus-rails"
-# Bundle and process CSS [https://github.com/rails/cssbundling-rails]
-gem "cssbundling-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 
@@ -75,9 +71,6 @@ gem 'active_model_serializers', '~> 0.10.14'
 
 # For Documentation
 gem 'apipie-rails', "~> 1.4.2"
-
-# Use SCSS for stylesheets
-gem "sass-rails", "~> 6.0"
 
 # Use translations
 gem 'i18n'

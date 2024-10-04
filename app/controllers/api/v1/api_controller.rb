@@ -10,7 +10,7 @@ module Api
 
       serialization_scope :view_context
 
-      respond_to :json
+      # respond_to :json
 
       rescue_from Exception, with: :render_exception_error
       rescue_from ActiveRecord::RecordNotFound, with: :render_not_found
