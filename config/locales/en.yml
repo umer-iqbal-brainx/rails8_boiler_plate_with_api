@@ -30,6 +30,19 @@
 en:
   stubs: "Stubs"
 
+  authentication:
+    sign_in_success: "Signed in successfully."
+    incorrect_credentials: "Incorrect email address or password."
+    sign_out: "Signed out."
+    account_created: "Account created successfully!"
+    reset_instruction_sent: "Password reset instructions sent (if user with that email address exists)."
+    password_reset: "Password has been reset."
+    password_not_match: "Passwords did not match."
+    password_reset_link_expire: "Password reset link is invalid or has expired."
+    token_expire: "Your authentication token is invalid or has expired."
+    user_already_logout: "User already logout"
+
+
   api:
     errors:
       server: 'An error occurred'

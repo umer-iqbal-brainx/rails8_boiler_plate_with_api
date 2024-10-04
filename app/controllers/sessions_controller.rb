@@ -8,14 +8,14 @@ class SessionsController < ApplicationController
   def create
     if user = User.authenticate_by(params.permit(:email_address, :password))
       start_new_session_for user
-      redirect_to after_authentication_url, notice: "Signed in successfully."
+      redirect_to after_authentication_url, notice: t('authentication.sign_in_success')
     else
-      redirect_to new_session_url, alert: "Incorrect email address or password."
+      redirect_to new_session_url, alert: t('authentication.incorrect_credentials')
     end
   end
 
   def destroy
     terminate_session
-    redirect_to new_session_url, notice: "Signed out."
+    redirect_to new_session_url, notice: t('authentication.sign_out')
   end
 end

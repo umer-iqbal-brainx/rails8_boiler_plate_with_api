@@ -8,13 +8,13 @@ module Api
           session = start_new_api_session_for user
           render json: { authorization_token: session.authorization_token, user: user }, status: :created
         else
-          render json: { error: 'Invalid email or password' }, status: :unauthorized
+          render json: { error: I18n.t('authentication.incorrect_credentials') }, status: :unauthorized
         end
       end
 
       def destroy
         terminate_api_session
-        render json: { message: 'Logged out successfully' }, status: :unauthorized
+        render json: { message: I18n.t('authentication.sign_out') }, status: :unauthorized
       end
     end
   end

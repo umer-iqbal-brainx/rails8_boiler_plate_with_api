@@ -10,15 +10,10 @@ class RegistrationsController < ApplicationController
     user = User.new(user_params)
     if user.save
       start_new_session_for user
-      redirect_to after_authentication_url, notice: "Account created successfully!"
+      redirect_to after_authentication_url, notice: t('authentication.account_created')
     else
       redirect_to new_session_url, alert: user.errors.full_messages.to_sentence
     end
-  end
-
-  def destroy
-    terminate_session
-    redirect_to new_session_url, notice: "Logged out successfully."
   end
 
   private

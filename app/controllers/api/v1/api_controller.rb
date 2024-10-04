@@ -5,6 +5,8 @@ module Api
       include Api::Concerns::ActAsApiRequest
       include Api::Concerns::ApiAuthentication
 
+      before_action :authenticate_api_request
+
       include Pagy::Backend
 
 

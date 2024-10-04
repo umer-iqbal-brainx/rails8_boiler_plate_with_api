@@ -19,6 +19,7 @@ Rails.application.routes.draw do
     namespace :v1, defaults: { format: :json } do
       resource :session, only: [:create, :destroy]
       resources :passwords, param: :token, only: [:create, :update]
+      resources :posts, only: :index
     end
   end
 

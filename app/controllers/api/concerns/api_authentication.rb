@@ -13,7 +13,19 @@ module Api
         if session.present?
           session.destroy
         else
-          render json: { message: 'User already logout' }, status: :unauthorized
+          render json: { message: I18n.t('authentication.user_already_logout') }, status: :unauthorized
+        end
+      end
+
+      private
+
+      def authenticate_api_request
+        token = params[:authorization_token]
+        session = Session.find_by(authorization_token: token)
+        if session
+          @current_user = session.user
+        else
+          render json: { error: I18n.t('authentication.token_expire') }, status: :unauthorized
         end
       end
     end
