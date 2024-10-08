@@ -1,0 +1,51 @@
+# Files in the config/locales directory are used for internationalization and
+# are automatically loaded by Rails. If you want to use locales other than
+# English, add the necessary files in this directory.
+#
+# To use the locales, use `I18n.t`:
+#
+#     I18n.t "hello"
+#
+# In views, this is aliased to just `t`:
+#
+#     <%= t("hello") %>
+#
+# To use a different locale, set it with `I18n.locale`:
+#
+#     I18n.locale = :es
+#
+# This would use the information in config/locales/es.yml.
+#
+# To learn more about the API, please read the Rails Internationalization guide
+# at https://guides.rubyonrails.org/i18n.html.
+#
+# Be aware that YAML interprets the following case-insensitive strings as
+# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
+# must be quoted to be interpreted as strings. For example:
+#
+#     en:
+#       "yes": yup
+#       enabled: "ON"
+
+en:
+  stubs: "Stubs"
+
+  authentication:
+    sign_in_success: "Signed in successfully."
+    incorrect_credentials: "Incorrect email address or password."
+    sign_out: "Signed out."
+    account_created: "Account created successfully!"
+    reset_instruction_sent: "Password reset instructions sent (if user with that email address exists)."
+    password_reset: "Password has been reset."
+    password_not_match: "Passwords did not match."
+    password_reset_link_expire: "Password reset link is invalid or has expired."
+    token_expire: "Your authentication token is invalid or has expired."
+    user_already_logout: "User already logout"
+
+
+  api:
+    errors:
+      server: 'An error occurred'
+      not_found: "Couldn't find the record"
+      missing_param: 'A required param is missing'
+      invalid_content_type: 'Invalid content type header'
