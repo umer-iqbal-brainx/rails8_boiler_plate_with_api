@@ -5,9 +5,9 @@ class CreateSessions < ActiveRecord::Migration[8.0]
       t.string :ip_address
       t.string :user_agent
 
-      t.datetime :last_interaction
       t.string :authorization_token
-      t.integer :number_of_devices
+      t.integer :app_platform, default: 0
+      t.string :app_version, default: ""
 
       t.timestamps
     end

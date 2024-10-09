@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  apipie
   resource :session, only: [:new, :create, :destroy]
   resource :registration, only: [:new, :create]
   resources :passwords, param: :token, only: [:new, :create, :edit, :update]

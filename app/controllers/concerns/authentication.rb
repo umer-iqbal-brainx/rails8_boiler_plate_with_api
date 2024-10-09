@@ -21,10 +21,15 @@ module Authentication
       resume_session || request_authentication
     end
 
-
     def resume_session
       Current.session = find_session_by_cookie
       @current_user = Current.session.user if Current.session.present?
+
+      unless @current_user.active?
+        terminate_session
+        redirect_to new_session_url
+      end
+      Current.session
     end
 
     def find_session_by_cookie

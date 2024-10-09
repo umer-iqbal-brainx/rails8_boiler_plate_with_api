@@ -12,7 +12,7 @@ Apipie.configure do |config|
 
   config.app_info["1.0"] = "
     In Header these params required for authentication
-      authorization: Bearer token
+      authorization: authorization_token
       content-type: '	application/json',
 
     Default Error format.

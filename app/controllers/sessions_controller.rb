@@ -8,7 +8,12 @@ class SessionsController < ApplicationController
   def create
     if user = User.authenticate_by(params.permit(:email_address, :password))
       start_new_session_for user
-      redirect_to after_authentication_url, notice: t('authentication.sign_in_success')
+      if Current.session.user.active?
+        redirect_to after_authentication_url, notice: t('authentication.sign_in_success')
+      else
+        terminate_session
+        redirect_to new_session_url, alert: t('authentication.please_confirm_email_first')
+      end
     else
       redirect_to new_session_url, alert: t('authentication.incorrect_credentials')
     end
