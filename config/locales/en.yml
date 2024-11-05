@@ -41,6 +41,7 @@ en:
     password_reset_link_expire: "Password reset link is invalid or has expired."
     token_expire: "Your authentication token is invalid or has expired."
     user_already_logout: "User already logout"
+    please_confirm_email_first: "Please confirm email first to activate the user"
 
 
   api:

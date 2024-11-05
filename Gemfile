@@ -69,7 +69,7 @@ group :test do
 end
 
 # For Pagination
-gem 'pagy', '~> 6.1', '>= 6.0.4'
+gem 'pagy', '~> 9.1.0'
 
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem 'active_model_serializers', '~> 0.10.14'

@@ -18,9 +18,9 @@ ActiveRecord::Schema[8.0].define(version: 2024_10_02_051243) do
     t.bigint "user_id", null: false
     t.string "ip_address"
     t.string "user_agent"
-    t.datetime "last_interaction"
     t.string "authorization_token"
-    t.integer "number_of_devices"
+    t.integer "app_platform", default: 0
+    t.string "app_version", default: ""
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_sessions_on_user_id"
@@ -33,8 +33,6 @@ ActiveRecord::Schema[8.0].define(version: 2024_10_02_051243) do
     t.string "country", default: ""
     t.integer "role", default: 0
     t.integer "status", default: 0
-    t.integer "app_platform", default: 0
-    t.string "app_version", default: ""
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["email_address"], name: "index_users_on_email_address", unique: true

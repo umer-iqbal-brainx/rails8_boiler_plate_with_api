@@ -13,44 +13,50 @@ module Authentication
   end
 
   private
-    def authenticated?
-      Current.session.present?
-    end
 
-    def require_authentication
-      resume_session || request_authentication
-    end
+  def authenticated?
+    Current.session.present?
+  end
 
+  def require_authentication
+    resume_session || request_authentication
+  end
 
-    def resume_session
-      Current.session = find_session_by_cookie
-      @current_user = Current.session.user if Current.session.present?
-    end
+  def resume_session
+    Current.session = find_session_by_cookie
+    @current_user = Current.session.user if Current.session.present?
 
-    def find_session_by_cookie
-      Session.find_by(id: cookies.signed[:session_id])
-    end
-
-
-    def request_authentication
-      session[:return_to_after_authenticating] = request.url
-      redirect_to new_session_url
-    end
-
-    def after_authentication_url
-      session.delete(:return_to_after_authenticating) || root_url
-    end
-
-
-    def start_new_session_for(user)
-      user.sessions.create!(user_agent: request.user_agent, ip_address: request.remote_ip).tap do |session|
-        Current.session = session
-        cookies.signed.permanent[:session_id] = { value: session.id, httponly: true, same_site: :lax }
+    unless @current_user&.active?
+      if Current.session
+        terminate_session
+        redirect_to new_session_url
       end
     end
+    Current.session
+  end
 
-    def terminate_session
-      Current.session.destroy
-      cookies.delete(:session_id)
+  def find_session_by_cookie
+    Session.find_by(id: cookies.signed[:session_id])
+  end
+
+  def request_authentication
+    session[:return_to_after_authenticating] = request.url
+    redirect_to new_session_url
+  end
+
+  def after_authentication_url
+    session.delete(:return_to_after_authenticating) || root_url
+  end
+
+  def start_new_session_for(user)
+    user.sessions.create!(user_agent: request.user_agent, ip_address: request.remote_ip).tap do |session|
+      Current.session = session
+      cookies.signed.permanent[:session_id] = { value: session.id, httponly: true, same_site: :lax }
     end
+  end
+
+  def terminate_session
+    Current.session.destroy
+    cookies.delete(:session_id)
+  end
 end
