@@ -1,6 +1,5 @@
-### [stubs.com](http://stubs-dev.brainxdemo.com/)
 
-# Stubs Rails Full Stack Event Organizing Application
+# Rails 8 boilerplate with apis
 
 Built with the ROR stack (Postgres, Rails).
 

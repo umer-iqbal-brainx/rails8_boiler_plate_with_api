@@ -28,7 +28,7 @@
 #       enabled: "ON"
 
 en:
-  stubs: "Stubs"
+  stubs: "Rails 8 boiler plate with apis"
 
   authentication:
     sign_in_success: "Signed in successfully."

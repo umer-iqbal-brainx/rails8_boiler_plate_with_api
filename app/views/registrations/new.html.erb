@@ -1,19 +1,32 @@
-<h1>Create an account</h1>
+<div class="mt-5 d-flex justify-content-center">
+  <%= form_with url: registration_url do |form| %>
+    <div class="card">
+      <div class="card-header">
+        Create an account
+      </div>
+      <div class="card-body">
+        <div class="mb-3">
+          <label for="exampleInputEmail1" class="form-label">Email address*</label>
+          <%= form.email_field :email_address, class: "form-control", required: true, autofocus: true, placeholder: "Enter your email address",
+                               value: params[:email_address] %>
+        </div>
+        <div class="mb-3">
+          <label for="exampleInputEmail1" class="form-label">Name*</label>
+          <%= form.text_field :name, class: "form-control", required: true, autofocus: true, placeholder: "Enter your Full Name",
+                              value: params[:name] %>
+        </div>
+        <div class="mb-3">
+          <label for="exampleInputEmail1" class="form-label">Country*</label>
+          <%= form.text_field :country, class: "form-control", required: true, autofocus: true, placeholder: "Enter your country",
+                              value: params[:country] %>
+        </div>
+        <div class="mb-3">
+          <label for="exampleInputEmail1" class="form-label">Password*</label>
+          <%= form.password_field :password, class: "form-control", required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72 %>
+        </div>
 
-<%= form_with url: registration_url do |form| %>
-  <div>
-    <%= form.email_field :email_address, required: true, autofocus: true, placeholder: "Enter your email address", value: params[:email_address] %>
-  </div>
-  <div>
-    <%= form.text_field :name, required: true, autofocus: true, placeholder: "Enter your Full Name", value: params[:name] %>
-  </div>
-  <div>
-    <%= form.text_field :country, required: true, autofocus: true, placeholder: "Enter your country", value: params[:country] %>
-  </div>
-
-  <div>
-    <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72 %>
-  </div>
-
-  <%= form.submit "Sign up" %>
-<% end %>
+        <%= form.submit "Sign up", class: 'btn btn-primary' %>
+      </div>
+    </div>
+  <% end %>
+</div>
