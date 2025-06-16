@@ -3,7 +3,7 @@ module Api
     class PostsController < Api::V1::ApiController
 
       def index
-        render json: {jj: "sldjfe"}
+        render json: {success: "Auth token is working fine"}
       end
     end
   end

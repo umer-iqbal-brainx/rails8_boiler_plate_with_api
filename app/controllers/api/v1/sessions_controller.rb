@@ -21,13 +21,11 @@ module Api
       returns code: 201, desc: "User object with authorization_token"
 
       def create
-        user = User.find_by(email_address: params[:email])
-        if user&.authenticate(params[:password])
-          start_new_api_session_for user
-          render json: { authorization_token: Current.session.authorization_token, user: user }, status: :created
-        else
-          render json: { error: I18n.t('authentication.incorrect_credentials') }, status: :unauthorized
-        end
+        return render(json: { error: I18n.t("authentication.incorrect_credentials") }, status: :unauthorized) unless  user = User.authenticate_by(params.permit(:email_address, :password))
+        return render(json: { error: I18n.t("authentication.please_confirm_email_first") }, status: :unauthorized) unless user.active?
+
+        start_new_api_session_for(user)
+        render json: { authorization_token: Current.session.authorization_token, user: user }, status: :created
       end
 
       api :DELETE, "session", "Logout"
@@ -44,7 +42,7 @@ module Api
 
       def destroy
         terminate_session
-        render json: { message: I18n.t('authentication.sign_out') }, status: :unauthorized
+        render json: { message: I18n.t("authentication.sign_out") }, status: :ok
       end
     end
   end

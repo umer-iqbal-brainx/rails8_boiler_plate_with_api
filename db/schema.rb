@@ -33,6 +33,9 @@ ActiveRecord::Schema[8.0].define(version: 2024_10_02_051243) do
     t.string "country", default: ""
     t.integer "role", default: 0
     t.integer "status", default: 0
+    t.string "verification_token", default: ""
+    t.string "provider"
+    t.string "uid"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
