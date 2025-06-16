@@ -21,6 +21,7 @@ Rails.application.routes.draw do
       resource :session, only: [:create, :destroy]
       resources :passwords, param: :token, only: [:create, :update]
       resources :posts, only: :index
+      resources :registrations, only: :create
     end
   end
 

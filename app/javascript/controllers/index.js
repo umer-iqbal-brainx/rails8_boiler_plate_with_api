@@ -6,3 +6,6 @@ import { application } from "./application"
 
 import FlashMessageController from "./flash_message_controller"
 application.register("flash-message", FlashMessageController)
+
+import ModalController from "./modal_controller"
+application.register("modal", ModalController)

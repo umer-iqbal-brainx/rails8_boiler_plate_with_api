@@ -4,15 +4,11 @@ module Api
     class ApiController < ActionController::API
       include Api::Concerns::ActAsApiRequest
       include Api::Concerns::ApiAuthentication
-
       before_action :authenticate_api_request
 
       include Pagy::Backend
 
-
       serialization_scope :view_context
-
-      # respond_to :json
 
       rescue_from Exception, with: :render_exception_error
       rescue_from ActiveRecord::RecordNotFound, with: :render_not_found
@@ -33,7 +29,6 @@ module Api
         end
 
         logger.error(exception) # Report to your error managment tool here
-
         return if performed?
 
         render json: { error: exception.message }, status: :internal_server_error

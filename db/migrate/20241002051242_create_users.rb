@@ -8,6 +8,10 @@ class CreateUsers < ActiveRecord::Migration[8.0]
       t.string :country, default: ""
       t.integer :role, default: 0
       t.integer :status, default: 0
+      t.string :verification_token, default: ""
+
+      t.string :provider
+      t.string :uid
 
       t.timestamps
     end

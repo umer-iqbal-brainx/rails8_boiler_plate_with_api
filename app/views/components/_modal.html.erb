@@ -1,0 +1,28 @@
+<%
+  modal_id ||= "generalModal"
+  auto_show_modal ||= false
+  modal_attributes ||= ''
+  footer ||= true
+  modal_width ||= ''
+  static_modal ||= false
+  empty_stream_wrapper ||= true
+  multiple_modal ||= false
+%>
+<div class="general-modal-container">
+  <div class="modal fade" id=<%= modal_id %> tabindex="-1" aria-labelledby="<%= modal_id %>Label" aria-hidden="true" data-controller="modal"
+       data-modal-show-value="<%= auto_show_modal %>" <%= modal_attributes %> <%= "data-bs-keyboard=false data-bs-backdrop=static" if static_modal %>
+       data-modal-empty-stream-wrapper-value="<%= empty_stream_wrapper %>" data-modal-multiple-modal-value="<%= multiple_modal %>">
+    <div class="modal-dialog modal-dialog-centered <%= modal_width %>">
+      <div class="modal-content mw-unset ">
+        <div class="modal-body">
+          <%= yield %>
+        </div>
+        <% if footer == 'hide' ? false : true %>
+          <div class="modal-footer">
+            <%= yield :footer %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
