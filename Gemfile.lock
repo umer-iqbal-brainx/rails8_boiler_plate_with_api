@@ -199,7 +199,11 @@ GEM
     parser (3.3.5.0)
       ast (~> 2.4.1)
       racc
-    pg (1.5.8)
+    pg (1.6.0)
+    pg (1.6.0-aarch64-linux)
+    pg (1.6.0-arm64-darwin)
+    pg (1.6.0-x86_64-darwin)
+    pg (1.6.0-x86_64-linux)
     propshaft (1.1.0)
       actionpack (>= 7.0.0)
       activesupport (>= 7.0.0)
@@ -360,7 +364,7 @@ DEPENDENCIES
   kamal (>= 2.0.0.rc2)
   letter_opener (~> 1.8, >= 1.8.1)
   pagy (~> 9.1.0)
-  pg (~> 1.5)
+  pg (~> 1.6)
   propshaft
   puma (>= 6.4.2)
   rails (~> 8.0.0.beta1)
